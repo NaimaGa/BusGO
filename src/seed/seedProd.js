@@ -8,8 +8,11 @@ async function run() {
   const ownerPassword = String(process.env.SUPER_ADMIN_PASSWORD || '');
   const companyPassword = String(process.env.COMPANY_ADMIN_PASSWORD || '');
 
-  if (!ownerEmail || ownerPassword.length < 10 || ownerPassword === 'Admin123') {
-    throw new Error('Set SUPER_ADMIN_EMAIL and a strong SUPER_ADMIN_PASSWORD (min 10 chars, not Admin123).');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ownerEmail) || ownerEmail === 'admin@busgo.com') {
+    throw new Error('Set SUPER_ADMIN_EMAIL to your private admin email address (not admin@busgo.com or a placeholder).');
+  }
+  if (ownerPassword.length < 10 || ownerPassword === 'Admin123' || /your_strong_password/i.test(ownerPassword)) {
+    throw new Error('Set a strong SUPER_ADMIN_PASSWORD (min 10 chars, not Admin123 or a placeholder).');
   }
   if (companyPassword && (companyPassword.length < 10 || companyPassword === 'Company123')) {
     throw new Error('COMPANY_ADMIN_PASSWORD must be at least 10 characters and not Company123.');
