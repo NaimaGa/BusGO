@@ -1,0 +1,24 @@
+{
+  "name": "busgo-fullstack",
+  "version": "1.0.0",
+  "description": "BusGo full-stack intercity bus booking and staff dashboard platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed:prod": "node src/seed/seedProd.js",
+    "test": "node BusGo_Clickable_Demo/tests/matrix.test.cjs && node tests/api.test.cjs"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.4",
+    "supertest": "^7.0.0"
+  }
+}
